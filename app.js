@@ -1,42 +1,32 @@
-let url="https://universities.hipolabs.com/search?name=";
+let btn = document.querySelector("#searchBtn");
 
-let btn=document.querySelector("button");
+btn.addEventListener("click", async () => {
+    const country = document.querySelector("#countryInput").value.trim();
+    if (country === "") return alert("Please enter a country or university name");
 
-btn.addEventListener("click",async()=>{
-    console.log("button clicked"); 
-    country=document.querySelector("input").value;
-    let college=await getCollege(country);
-    show(college);
-    let len= college.length;
-    console.log(len)
-})
+    try {
+        let colleges = await getCollege(country);
+        show(colleges);
+    } catch (err) {
+        console.error(err);
+        alert("Something went wrong while fetching data");
+    }
+});
 
-function show(college){
+function show(colleges) {
+    document.querySelector("#len").innerText = colleges.length;
+    const list = document.querySelector("#list");
+    list.innerHTML = "";
 
- let len=document.querySelector("#len");
- len.innerText=college.length
- 
-
- let list=document.querySelector("#list");
- list.innerText="";
- for(col of college){
-       
+    colleges.forEach(col => {
         let li = document.createElement("li");
-        li.innerText=col.name;
-        list.appendChild(li)
-        
-    }
+        li.innerText = col.name;
+        list.appendChild(li);
+    });
 }
 
-
-async function getCollege(country){
-    try{
-        let res = await axios.get(`/api/getCollege?name=${country}`);
-        return res.data;
-    }
-    catch(e){
-        console.log(e);
-    }
+async function getCollege(country) {
+    const res = await fetch(`/api/getCollege?name=${encodeURIComponent(country)}`);
+    if (!res.ok) throw new Error("API fetch failed");
+    return res.json();
 }
-
-
