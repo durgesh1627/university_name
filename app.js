@@ -31,12 +31,12 @@ function show(college){
 
 async function getCollege(country){
     try{
-        let res=await axios.get(url+country);
+        let res = await axios.get(`/api/getCollege?name=${country}`);
         return res.data;
-
     }
     catch(e){
         console.log(e);
     }
 }
+
 

@@ -1,0 +1,23 @@
+{
+  "name": "university_name",
+  "version": "1.0.0",
+  "description": "To make it easy for you to get started with GitLab, here's a list of recommended next steps.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/hva9390330/university_name.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/hva9390330/university_name/issues"
+  },
+  "homepage": "https://gitlab.com/hva9390330/university_name#readme",
+  "dependencies": {
+    "axios": "^1.12.2"
+  }
+}
