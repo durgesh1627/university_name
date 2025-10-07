@@ -1,49 +1,106 @@
+/* Body & Background */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f2f2f2;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    margin: 0;
+    padding: 0;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    padding-top: 50px;
+    align-items: center;
+    min-height: 100vh;
 }
 
+/* Container */
 .container {
-    background-color: white;
-    padding: 20px 30px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+    background: rgba(0,0,0,0.5);
+    padding: 30px 50px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    max-width: 800px;
     width: 90%;
-    max-width: 500px;
+    animation: fadeIn 1s ease-in;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 32px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
 }
 
 input {
-    width: 70%;
-    padding: 8px;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    width: 60%;
     margin-right: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
 }
 
 button {
-    padding: 8px 15px;
-    border-radius: 5px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
     border: none;
-    background-color: #007bff;
+    background-color: #ff7f50;
     color: white;
     cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
 }
 
 button:hover {
-    background-color: #0056b3;
+    transform: scale(1.1);
+    background-color: #ff6347;
 }
 
-ul {
-    list-style-type: none;
-    padding-left: 0;
+p {
     margin-top: 20px;
 }
 
-li {
-    padding: 5px 0;
-    border-bottom: 1px solid #eee;
+#len {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* Grid for cards */
+#list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Card styling */
+#list li {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: slideIn 0.5s forwards;
+    transition: transform 0.3s, background 0.3s;
+}
+
+#list li:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9);}
+    to { opacity: 1; transform: scale(1);}
+}
+
+@keyframes slideIn {
+    to { opacity: 1; transform: translateY(0);}
 }

@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>University Search</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Axios University Data</title>
+    <link rel="stylesheet" href="style.css"> <!-- External CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
 </head>
 <body>
     <div class="container">
-        <h1>University Search</h1>
-        <input type="text" id="countryInput" placeholder="Enter country or university name">
+        <h1>University Data</h1>
+        <input id="countryInput" placeholder="Enter country name"/>
         <button id="searchBtn">Search</button>
-
-        <p>Total Universities: <span id="len">0</span></p>
+        <p>There are <b id="len">0</b> Colleges in this Country</p>
         <ul id="list"></ul>
     </div>
 
-    <script src="script.js"></script>
+    <!-- External JS file -->
+    <script src="app.js"></script>
 </body>
 </html>
