@@ -9,3 +9,6 @@ test_job:
     - npm install || echo "No package.json found, skipping install"
     - echo "Running tests..."
     - echo "Pipeline for university_name project is successful!"
+
+
+# trigger pipeline
