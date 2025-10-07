@@ -7,6 +7,7 @@ btn.addEventListener("click",async()=>{
     country=document.querySelector("input").value;
     let college=await getCollege(country);
     show(college);
+    console.log('cccc=>',college);
     let len= college.length;
     console.log(len)
 })
